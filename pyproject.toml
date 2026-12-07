@@ -12,11 +12,11 @@ requires-python = ">=3.14,<3.15"
 dependencies = [
     "accessible-output3 @ git+https://github.com/SigmaNight/accessible_output3.git ; sys_platform == 'win32' and platform_machine != 'ARM64'",
     "alembic>=1.18,<1.20",
-    "anthropic>=0.120.0,<0.121",
+    "anthropic>=0.120.0,<2.4",
     "babel>=2.17,<2.19",
     "cryptography>=46.0.0,<51",
-    "fsspec>=2026.6.0,<2026.7",
-    "google-genai>=2.14.0,<2.21",
+    "fsspec>=2026.6.0,<2026.10",
+    "google-genai>=2.14.0,<2.35",
     "httpx>=0.28.1,<0.29.0",
     "keyring>=25.7.0,<25.8",
     "markdown2>=2.5.4,<2.6",
@@ -24,10 +24,10 @@ dependencies = [
     "more-itertools>=11.1.0,<11.1.1",
     "numpy>=2.5.1,<2.6",
     "ollama>=0.6.2,<0.7",
-    "openai>=2.48.0,<2.49",
+    "openai>=2.48.0,<3.42",
     "ordered-set>=4.1,<4.2",
-    "pillow>=12.3.0,<12.4",
-    "platformdirs>=4.11.0,<4.12",
+    "pillow>=12.3.0,<13.1",
+    "platformdirs>=4.11.0,<4.15",
     "pydantic>=2.13.4,<2.14",
     "pydantic-settings>=2.14.2,<2.16",
     "pywin32>=312,<313 ; sys_platform == 'win32'",
@@ -36,7 +36,7 @@ dependencies = [
     "sqlalchemy>=2.0.51,<2.1",
     "truststore>=0.10.4,<0.11",
     "universal-pathlib>=0.3.7,<0.4",
-    "wxpython>=4.2.4,<4.3",
+    "wxpython>=4.2.4,<4.4",
 ]
 
 [dependency-groups]
@@ -53,7 +53,7 @@ test = [
 ]
 
 style = [
-    "ruff>=0.15.17,<0.16",
+    "ruff>=0.16.5,<0.18",
     "commitizen>=4.16.3,<4.19",
     "prek>=0.4.11",
 ]
@@ -107,6 +107,7 @@ skip-magic-trailing-comma = true
 [tool.ruff.lint]
 extend-select = ["INT","I","C90","D","T201","T203","G001","G003","G004","Q","PT"]
 extend-ignore = ["D206"]
+logger-objects = ["logHandler.log"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 12
